@@ -395,16 +395,28 @@ body::before {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.hero-images img {
+.hero-images a {
+  display: block;
   border-radius: var(--radius);
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  overflow: hidden;
   box-shadow: var(--shadow-md);
   border: 3px solid var(--white);
+  background: var(--white);
+  aspect-ratio: 1;
+  transition: all 0.25s;
 }
-.hero-images img:nth-child(2) { margin-top: 24px; }
-.hero-images img:nth-child(3) { margin-top: -24px; }
+.hero-images a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue-200);
+}
+.hero-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-images a:nth-child(2) { margin-top: 24px; }
+.hero-images a:nth-child(3) { margin-top: -24px; }
 
 /* ===== SECTIONS ===== */
 .section { padding-block: 4rem; }
@@ -456,8 +468,8 @@ body::before {
 /* ===== CATEGORY GRID ===== */
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 .cat-card {
   background: var(--white);
@@ -480,28 +492,35 @@ body::before {
 }
 .cat-img {
   overflow: hidden;
-  background: var(--ice);
-  aspect-ratio: 4/3;
+  background: var(--white);
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 .cat-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   transition: transform 0.4s;
 }
 .cat-body {
-  padding: 12px 14px 14px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--border-light);
 }
 .cat-body h3 {
-  font-size: 0.88rem;
+  font-size: 1rem;
   margin: 0 0 4px;
   font-weight: 700;
   color: var(--fg);
 }
 .cat-body p {
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   color: var(--fg-muted);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   line-height: 1.5;
 }
 .cat-wa {
@@ -568,9 +587,10 @@ body::before {
   transition: all 0.2s;
 }
 .brand-chip:hover {
-  border-color: var(--blue-200);
-  color: var(--blue-600);
-  background: var(--blue-50);
+  border-color: var(--border);
+  color: var(--fg-secondary);
+  background: var(--white);
+  cursor: default;
 }
 
 /* ===== CTA BANNER ===== */
@@ -719,7 +739,7 @@ body::before {
 @media (max-width: 639px) {
   .hero-images { display: none; }
   .hero { padding-block: 2.5rem 2rem; }
-  .cat-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .section { padding-block: 2.5rem; }
   .topbar .wrap { gap: 12px; font-size: 0.72rem; }
 }
@@ -795,11 +815,7 @@ body::before {
         <span class="en">Products</span>
         <span class="ar">المنتجات</span>
       </a>
-      <a href="#brands">
-        <span class="en">Brands</span>
-        <span class="ar">العلامات</span>
-      </a>
-      <a href="#why-us">
+<a href="#why-us">
         <span class="en">Why Us</span>
         <span class="ar">لماذا نحن</span>
       </a>
@@ -810,7 +826,7 @@ body::before {
         <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
         <button onclick="setLang('ar')" id="btn-ar">عربي</button>
       </div>
-      <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="btn btn-wa header-wa" style="padding: 10px 18px; font-size:0.85rem;">
+      <a href="https://wa.me/966597890155" target="_blank" class="btn btn-wa header-wa" style="padding: 10px 18px; font-size:0.85rem;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         <span class="en">WhatsApp</span>
         <span class="ar">واتساب</span>
@@ -838,7 +854,7 @@ body::before {
           <span class="ar">من الضواغط إلى التوصيلات النحاسية -أكثر من 26 فئة من قطع غيار التكييف والتبريد الأصلية. اطلب حتى قطعة واحدة. راسلنا على واتساب للأسعار الفورية.</span>
         </p>
         <div class="hero-btns">
-          <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="btn btn-wa" style="padding: 14px 28px; font-size:1rem;">
+          <a href="https://wa.me/966597890155" target="_blank" class="btn btn-wa" style="padding: 14px 28px; font-size:1rem;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span class="en">Get Rates on WhatsApp</span>
             <span class="ar">احصل على الأسعار عبر واتساب</span>
@@ -867,10 +883,10 @@ body::before {
         </div>
       </div>
       <div class="hero-images">
-        <img src="images/compressors.jpg" alt="Compressors">
-        <img src="images/copper-brass.jpg" alt="Copper & Brass">
-        <img src="images/motors.jpg" alt="Motors">
-        <img src="images/remote-kits.jpg" alt="Remote Kits">
+        <a href="products/compressors.html"><img src="images/compressors.jpg" alt="Compressors"></a>
+        <a href="products/copper-brass.html"><img src="images/copper-brass.jpg" alt="Copper & Brass"></a>
+        <a href="products/motors.html"><img src="images/motors.jpg" alt="Motors"></a>
+        <a href="products/remote-kits.html"><img src="images/remote-kits.jpg" alt="Remote Kits"></a>
       </div>
     </div>
   </div>
@@ -1012,7 +1028,7 @@ body::before {
         <span class="en">Send your parts list and get a quote within minutes. We supply contractors, workshops, and retailers across Saudi Arabia -from 1 piece to full containers.</span>
         <span class="ar">أرسل قائمة القطع واحصل على عرض سعر خلال دقائق. نخدم المقاولين وورش العمل وتجار التجزئة في جميع أنحاء المملكة -من قطعة واحدة إلى حاويات كاملة.</span>
       </p>
-      <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="btn">
+      <a href="https://wa.me/966597890155" target="_blank" class="btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         <span class="en">Chat on WhatsApp</span>
         <span class="ar">تواصل عبر واتساب</span>
@@ -1094,12 +1110,12 @@ body::before {
 </div><!-- /app -->
 
 <!-- FLOATING WHATSAPP -->
-<a href="https://wa.me/966XXXXXXXXX" target="_blank" class="wa-float" aria-label="WhatsApp">
+<a href="https://wa.me/966597890155" target="_blank" class="wa-float" aria-label="WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <script>
-const WA = '966XXXXXXXXX';
+const WA = '966597890155';
 
 const cats = [
   { slug:'compressors', img:'images/compressors.jpg', en:'Compressors', ar:'ضواغط', dEn:'Rotary, scroll & reciprocating compressors', dAr:'ضواغط دوارة ولولبية وترددية' },
