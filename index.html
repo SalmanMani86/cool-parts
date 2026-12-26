@@ -593,6 +593,52 @@ body::before {
   cursor: default;
 }
 
+/* ===== ABOUT US ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.about-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+.about-card:hover {
+  box-shadow: 0 4px 20px rgba(10,122,255,0.08);
+}
+.about-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  background: var(--ice);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--blue-500);
+}
+.about-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+.about-card p {
+  font-size: 0.9rem;
+  color: var(--fg-secondary);
+  line-height: 1.6;
+}
+
 /* ===== CTA BANNER ===== */
 .cta-box {
   background: linear-gradient(135deg, var(--whatsapp) 0%, var(--whatsapp-dark) 100%);
@@ -819,6 +865,10 @@ body::before {
         <span class="en">Why Us</span>
         <span class="ar">لماذا نحن</span>
       </a>
+      <a href="#about">
+        <span class="en">About</span>
+        <span class="ar">من نحن</span>
+      </a>
     </nav>
 
     <div class="header-right">
@@ -1016,6 +1066,61 @@ body::before {
   </div>
 </section>
 
+<!-- ABOUT US -->
+<section class="section" id="about">
+  <div class="wrap">
+    <h2 class="section-title">
+      <span class="en">About Cool Parts</span>
+      <span class="ar">عن كول بارتس</span>
+    </h2>
+    <p class="section-sub">
+      <span class="en">Your trusted online HVAC/R spare parts supplier, serving Riyadh and all of Saudi Arabia.</span>
+      <span class="ar">موردك الموثوق لقطع غيار التكييف والتبريد عبر الإنترنت، نخدم الرياض وجميع أنحاء المملكة العربية السعودية.</span>
+    </p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>
+          <span class="en">Based in Riyadh</span>
+          <span class="ar">مقرنا في الرياض</span>
+        </h3>
+        <p>
+          <span class="en">We operate from Riyadh, the heart of Saudi Arabia, and deliver parts to your doorstep across the Kingdom.</span>
+          <span class="ar">نعمل من الرياض، قلب المملكة العربية السعودية، ونوصل القطع إلى باب منزلك في جميع أنحاء المملكة.</span>
+        </p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>
+          <span class="en">Online Supplier</span>
+          <span class="ar">مورد إلكتروني</span>
+        </h3>
+        <p>
+          <span class="en">Order anytime via WhatsApp — no need to visit a shop. Browse our catalog, send your list, and get a quote in minutes.</span>
+          <span class="ar">اطلب في أي وقت عبر واتساب — لا حاجة لزيارة محل. تصفح منتجاتنا، أرسل قائمتك، واحصل على عرض سعر خلال دقائق.</span>
+        </p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </div>
+        <h3>
+          <span class="en">Wholesale & Retail</span>
+          <span class="ar">جملة وتجزئة</span>
+        </h3>
+        <p>
+          <span class="en">From a single piece to full containers — we serve contractors, workshops, retailers, and homeowners with the best rates.</span>
+          <span class="ar">من قطعة واحدة إلى حاويات كاملة — نخدم المقاولين وورش العمل وتجار التجزئة وأصحاب المنازل بأفضل الأسعار.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="section">
   <div class="wrap">
@@ -1057,6 +1162,7 @@ body::before {
           <li><a href="#categories"><span class="en">Products</span><span class="ar">المنتجات</span></a></li>
           <li><a href="#why-us"><span class="en">Why Us</span><span class="ar">لماذا نحن</span></a></li>
           <li><a href="#brands"><span class="en">Brands</span><span class="ar">العلامات التجارية</span></a></li>
+          <li><a href="#about"><span class="en">About</span><span class="ar">من نحن</span></a></li>
         </ul>
       </div>
       <div>
@@ -1067,12 +1173,18 @@ body::before {
         <ul>
           <li style="display:flex; align-items:center; gap:8px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--whatsapp)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            <span class="wa-number">+966 XX XXX XXXX</span>
+            <span class="wa-number">+966 597 890 155</span>
           </li>
           <li>
             <span style="font-size:0.85rem;">
-              <span class="en">Saudi Arabia</span>
-              <span class="ar">المملكة العربية السعودية</span>
+              <span class="en">Riyadh, Saudi Arabia</span>
+              <span class="ar">الرياض، المملكة العربية السعودية</span>
+            </span>
+          </li>
+          <li>
+            <span style="font-size:0.85rem;">
+              <span class="en">Online Supplier</span>
+              <span class="ar">مورد إلكتروني</span>
             </span>
           </li>
         </ul>
