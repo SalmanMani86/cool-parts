@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+if (!sessionStorage.getItem('lang_chosen') && /^ar/i.test(navigator.language)) {
+  sessionStorage.setItem('lang_chosen', '1');
+  location.replace('ar/');
+}
+</script>
 <title>HVAC Spare Parts in Riyadh, Saudi Arabia | Cool Parts</title>
 <meta name="description" content="Wholesale and retail AC, refrigeration and washing machine spare parts in Riyadh. 28 categories, no minimum order. Send your parts list on WhatsApp for a quote.">
 <meta name="theme-color" content="#0A7AFF">

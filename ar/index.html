@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+if (!sessionStorage.getItem('lang_chosen') && /^ar/i.test(navigator.language)) {
+  sessionStorage.setItem('lang_chosen', '1');
+  location.replace('ar/');
+}
+</script>
 <title>قطع غيار مكيفات وتبريد في الرياض | كول بارتس</title>
 <meta name="description" content="قطع غيار مكيفات وتبريد وغسالات بالجملة والتجزئة في الرياض. 28 فئة وبدون حد أدنى للطلب. أرسل قائمة القطع عبر واتساب واحصل على السعر.">
 <meta name="theme-color" content="#0A7AFF">
